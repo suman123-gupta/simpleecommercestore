@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Login</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<h1>Login</h1>
+
+<input id="username" placeholder="Username">
+
+<br><br>
+
+<input id="password"
+type="password"
+placeholder="Password">
+
+<br><br>
+
+<button onclick="register()">
+Register
+</button>
+
+<button onclick="login()">
+Login
+</button>
+
+<script>
+
+function register(){
+
+let users=
+JSON.parse(localStorage.getItem("users")) || [];
+
+users.push({
+username:
+document.getElementById("username").value,
+
+password:
+document.getElementById("password").value
+});
+
+localStorage.setItem(
+"users",
+JSON.stringify(users)
+);
+
+alert("Registered");
+}
+
+function login(){
+
+let users=
+JSON.parse(localStorage.getItem("users")) || [];
+
+let user=
+users.find(u=>
+u.username===
+document.getElementById("username").value
+&&
+u.password===
+document.getElementById("password").value
+);
+
+if(user){
+alert("Login Success");
+}else{
+alert("Invalid User");
+}
+}
+
+</script>
+
+</body>
+</html>
